@@ -12,7 +12,7 @@
 # finds its IRI as a subject (an FDP Index rejects a fetched IRI that nothing in it describes).
 <https://germplasm-net.github.io/germplasm-net-tools/fdp/index/contributors.ttl>
     a foaf:Document ;
-    dcterms:title "Contributors to Germplasm.NET MCP tools" ;
+    dcterms:title "Contributors to Germplasm.NET tools" ;
     dcterms:isPartOf <https://germplasm-net.github.io/germplasm-net-tools/fdp/index/catalog.ttl#fdp> .
 
 <https://germplasm-net.github.io/germplasm-net-tools/fdp/index/catalog.ttl#fdp>
