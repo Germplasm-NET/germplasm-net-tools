@@ -1,0 +1,110 @@
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix vcard:   <http://www.w3.org/2006/vcard/ns#> .
+@prefix ejp:     <https://w3id.org/ejp-rd/vocabulary#> .
+@prefix edam:    <http://edamontology.org/> .
+@prefix flair:   <https://w3id.org/flair-gg-app/flair-gg-application-ontology.owl#> .
+@prefix am:      <https://raw.githubusercontent.com/LeanFDP/fdp-ecosystem-template/main/fdp/vocab/access-methods.ttl#> .
+@prefix this:    <https://raw.githubusercontent.com/LeanFDP/fdp-ecosystem-template/main/fdp/catalogs/catalog.ttl#> .
+
+# The collections of one FLAIR-GG germplasm bank: catalog -> dataset -> distribution -> data services.
+# Replace every XXX and every bank.example.org with the bank's own values.
+#
+# The Virtual Platform (VP) finds each data service through the FLAIR-GG FDP Index. It needs, on every
+# dcat:DataService: dcterms:title, dcat:endpointURL, dcat:endpointDescription (an OpenAPI document),
+# dcterms:type (one of the FLAIR-GG service types below) and ejp:vpConnection ejp:VPDiscoverable.
+# dcat:theme and dcat:keyword feed the VP's search: the species (World Flora Online IRIs and names).
+
+this:catalog
+    a dcat:Catalog ;
+    dcterms:title "Germplasm Bank Collections"@en ;
+    dcterms:description "Descriptions of the collections of germplasm available at the XXX"@en ;
+    dcterms:publisher this:publisher-bank ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:accessRights this:access-open ;
+    dcat:landingPage <https://example.org/XXX-bank-home-page> ;
+    dcat:contactPoint this:contact ;
+    dcat:keyword "Germplasm" ;
+    dcat:theme <https://schema.org/catalog> ;
+    ejp:vpConnection ejp:VPDiscoverable ;
+    dcat:dataset this:dataset .
+
+this:dataset
+    a dcat:Dataset ;
+    dcterms:title "XXX germplasm collections"@en ;
+    dcterms:description "Metadata snapshot of the XXX collections, taken in XXX month year"@en ;
+    dcat:version "XXX month year" ;
+    dcterms:publisher this:publisher-bank ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:accessRights this:access-open ;
+    dcat:contactPoint this:contact ;
+    # One World Flora Online IRI per species in dcat:theme and its name in dcat:keyword.
+    dcat:theme <https://list.worldfloraonline.org/wfo-0000000000> ;
+    dcat:keyword "XXX species name" ;
+    ejp:vpConnection ejp:VPDiscoverable ;
+    dcat:distribution this:distribution-sparql .
+
+this:distribution-sparql
+    a dcat:Distribution ;
+    dcterms:title "XXX Germplasm SPARQL distribution"@en ;
+    dcterms:description "How to get it: send SPARQL 1.1 queries to https://bank.example.org/repositories/germplasm. The bank's REST lookups are listed as further access services."@en ;
+    dcterms:type am:sparql-endpoint ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ;
+    dcat:accessURL <https://bank.example.org/repositories/germplasm> ;
+    dcat:accessService this:service-sparql , this:service-iucn , this:service-species-location .
+
+this:service-sparql
+    a dcat:DataService ;
+    dcterms:title "XXX Germplasm SPARQL Endpoint"@en ;
+    dcterms:description "The XXX germplasm SPARQL endpoint, for collection passport data"@en ;
+    dcterms:type edam:format_3790 ;
+    dcat:theme edam:format_3790 ;
+    dcat:keyword "Germplasm" , "SPARQL" ;
+    dcat:endpointURL <https://bank.example.org/repositories/germplasm> ;
+    dcat:endpointDescription <https://wilkinsonlab.github.io/FLAIR-GG/VP/interfaces/XXX-germplasm-sparql.yaml> ;
+    dcat:servesDataset this:dataset ;
+    dcterms:publisher this:publisher-bank ;
+    dcat:contactPoint this:contact ;
+    ejp:vpConnection ejp:VPDiscoverable .
+
+this:service-iucn
+    a dcat:DataService ;
+    dcterms:title "IUCN Risk Categorization Lookup"@en ;
+    dcterms:description "Looks up the species in the germplasm bank that are at-risk (IUCN categories \"Vulnerable\", \"Endangered\", \"Critically endangered\")"@en ;
+    dcterms:type flair:IUCN_categorization ;
+    dcat:theme flair:IUCN_categorization ;
+    dcat:keyword "IUCN" , "at-risk species" , "endangered" ;
+    dcat:endpointURL <https://bank.example.org/api-local/IUCN_categories> ;
+    dcat:endpointDescription <https://bank.example.org/api-local/swagger> ;
+    dcat:landingPage <https://bank.example.org/api-local/#/IUCN_categories/get_IUCN_categories> ;
+    dcat:servesDataset this:dataset ;
+    dcterms:publisher this:publisher-bank ;
+    dcat:contactPoint this:contact ;
+    ejp:vpConnection ejp:VPDiscoverable .
+
+this:service-species-location
+    a dcat:DataService ;
+    dcterms:title "Collecting Site Coordinates by Species Name Lookup"@en ;
+    dcterms:description "Looks up the coordinates of all collecting sites for a specific species name in a germplasm bank. Compatible with GBIF and World Flora Online names."@en ;
+    dcterms:type flair:Coordinates_by_species ;
+    dcat:theme flair:Coordinates_by_species ;
+    dcat:keyword "Collecting site" , "Coordinates" ;
+    dcat:endpointURL <https://bank.example.org/api-local/species_location> ;
+    dcat:endpointDescription <https://bank.example.org/api-local/swagger> ;
+    dcat:servesDataset this:dataset ;
+    dcterms:publisher this:publisher-bank ;
+    dcat:contactPoint this:contact ;
+    ejp:vpConnection ejp:VPDiscoverable .
+
+this:publisher-bank a foaf:Organization ; foaf:name "XXX full name of the germplasm bank"@es ; foaf:homepage <https://example.org/XXX-bank-home-page> .
+this:contact a vcard:Agent ; vcard:url <https://example.org/XXX-contact-page> .
+this:access-open a dcterms:RightsStatement ; dcterms:description "This resource has no access restriction"@en .
+
+# Identifiers that FAIR tests look for: the canonical IRI and the address on the website.
+this:catalog dcterms:identifier "https://raw.githubusercontent.com/LeanFDP/fdp-ecosystem-template/main/fdp/catalogs/catalog.ttl#catalog" , "https://fdp.semscape.org/fdp-ecosystem-template/fdp/catalogs/catalog.ttl#catalog" .
+<https://raw.githubusercontent.com/LeanFDP/fdp-ecosystem-template/main/fdp/catalogs/catalog.ttl> foaf:primaryTopic this:catalog .
