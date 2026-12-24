@@ -1,98 +1,19 @@
-# FDP Ecosystem Template
+# Germplasm Net Tools
 
-> **FLAIR-GG copy.** This fork holds a FLAIR-GG germplasm-bank skeleton instead of the Wikidata example:
-> `fdp/index/catalog.ttl` is the bank's FDP and `fdp/catalogs/catalog.ttl` its collections, with the three
-> standard FLAIR-GG data services (SPARQL endpoint, IUCN lookup, collecting-site coordinates). The
-> properties the FLAIR-GG FDP Index and Virtual Platform rely on are explained in comments in both files.
->
-> **A new bank FDP:** *Use this template*, enable Pages and run the deploy (steps 1–3 below). Then serve the
-> IRIs from the website, `scripts/set-base.sh https://flair-gg.github.io/<repository>/fdp/`, replace every
-> `XXX` and `bank.example.org`, and register `<siteUrl>fdp/index/catalog.ttl#fdp`
-> in the FLAIR-GG Lean FDP Index at <https://germplasm.linkeddata.systems/>.
+A static [FAIR Data Point](https://specs.fairdatapoint.org/) published from this repository and browsable at **<https://germplasm-net.github.io/germplasm-net-tools/>**.
 
-Start your own static [FAIR Data Point](https://specs.fairdatapoint.org/) ecosystem: Turtle metadata in a GitHub repository, served by GitHub Pages, with a browsable website, self-service contributions and automatic FAIR assessment. No server needed.
+Each catalog describes one resource and every way to obtain it: portals, APIs, SPARQL endpoints, bulk files, cloud buckets and copies in aggregators. Each way is typed with an access method and comes with a "How to get it" recipe.
 
-Part of [Lean FDP](https://github.com/LeanFDP) (formerly StaticFDP): FAIR Data Points that run on a forge, without servers or containers.
+## Make it yours
 
-Each catalog describes one resource and **every way to obtain it**: portal, APIs, SPARQL endpoints, bulk dumps, cloud buckets, copies in aggregators. Each way is typed with an access method and comes with a "How to get it" recipe.
+- **`fdp.config.json`** holds the name, headline, description, maintainer and IRIs, and the house style under `theme`: colours, fonts, corners, logo and extra links.
+- **`assets/house-style.css`** is your own CSS. It loads last, so it can change anything the theme does not cover.
+- **`fdp/`** holds the catalogs. The example catalog can be replaced; add sources with the [issue form](../../issues/new?template=add-data-source.yml) or see [CONTRIBUTING.md](CONTRIBUTING.md).
+- **`assets/logo.svg`** is the logo, used in the site and as the favicon (PNG, JPEG or WebP also work; set `theme.logo`).
 
-**Start here:** <https://fdp.semscape.org/ecosystems/> (the landing page, with all ecosystems and a one-click start).
-**Demo:** <https://fdp.semscape.org/fdp-ecosystem-template/> (this repository, with one example source).
-**In use:** [Biodiversity FDP](https://koetai.github.io/biodiversity-fdp/) ([source](https://github.com/Koetai/biodiversity-fdp)).
+## How it works
 
-## Start your own
-
-1. Click **Use this template → Create a new repository**. Keep it **public**: GitHub Actions and Pages are then free.
-2. In the new repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Go to **Actions → Deploy viewer to GitHub Pages → Run workflow**. The first deploy initialises your copy:
-   - points `fdp.config.json` at your repository and site
-   - rebases every IRI
-   - writes your `README.md` and `PERSISTENCE.md`
-
-   Your site appears at `https://<owner>.github.io/<repository>/`.
-4. Make it yours:
-   - **`fdp.config.json`:** name, headline (`*word*` is emphasised), description, keywords, maintainer
-   - **Your house style:** colours, fonts, corners, logo and extra links; see [House style](#house-style)
-5. Replace the example: remove `fdp/wikidata-fdp/` and its entry in `fdp/index/catalog.ttl`. Then add sources through **Issues → New issue → Add a data source**, or follow [CONTRIBUTING.md](CONTRIBUTING.md).
-
-Optional:
-- **Let the bot open pull requests:** *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests*. This is used by the issue form and the engine updates.
-- **Persistent identifiers:** register a [w3id](https://w3id.org), then run `scripts/set-base.sh https://w3id.org/<your-id>/`.
-
-## What you get
-
-| | |
-|---|---|
-| **Website** | Index → catalog → dataset → "ways to get it", search, access-method filters, contributors, FAIR results; light and dark mode; static HTML and schema.org JSON-LD for search engines |
-| **Live FDPs** | An index entry can point at someone else's FAIR Data Point. The site crawls it in the browser. |
-| **Self-service** | An issue form becomes a validated pull request (`scripts/add_source.py`). Optional: an [ORCID sign-in form](worker/README.md) for people without a GitHub account |
-| **Credit** | Contributors from commits, pull requests and form submissions, with names, Wikidata items and ORCID iDs from Wikidata (P2037). Published in the site and as RDF (`dcterms:contributor`). |
-| **FAIR assessment** | Walks every level of the FDP and runs the [OSTrails FAIR Champion](https://tests.ostrails.eu/) tests: weekly, after deploys and on demand |
-| **Validation** | Every push checks that the Turtle parses, the DCAT shape, the vocabulary terms and the index consistency, and validates every node against the ShEx shapes in `scripts/shapes/` |
-
-## House style
-
-Every FDP built from this template can look like its organisation. There are two layers, and neither is touched by engine updates.
-
-**1. `theme` in `fdp.config.json`** covers most house styles:
-
-| Key | What it sets | Default |
-|---|---|---|
-| `light`, `dark` | Colours for light and dark mode: `primary`, `primaryHover`, `onPrimary`, `bg`, `surface`, `tint`, `tint2`, `text`, `sub`, `faint`, `border`, `codeBg` (hex) | Blue |
-| `headingFont`, `bodyFont`, `monoFont` | Font families | Source Serif 4, Source Sans 3, JetBrains Mono |
-| `fontsUrl` | Stylesheet that loads the fonts. Leave it out for Google Fonts; set `""` for self-hosted fonts | Google Fonts |
-| `radius` | Corners of cards and tiles, in pixels or a CSS length; `0` for square | `12` |
-| `buttonRadius` | Corners of buttons, chips, tabs and the search bar | `999` (pill) |
-| `logo` | SVG (drawn in `primary` wherever it uses `currentColor`), PNG, JPEG or WebP | `assets/logo.svg` |
-| `favicon` | Browser-tab icon, if it should differ from the logo | The logo |
-| `navLinks` | Extra links in the top bar, e.g. `[{"label": "Our institute", "url": "https://example.org"}]` | None |
-| `stylesheet` | Your own CSS, see below | `assets/house-style.css` |
-
-**2. `assets/house-style.css`** is for everything else. It loads after the viewer's stylesheet and the theme, so any rule in it wins. The file lists every CSS variable the viewer uses and has commented-out examples: a coloured top bar, a larger logo, self-hosted fonts.
-
-Keep logos, fonts and the stylesheet in `assets/`: only that folder is published with the site. Check both light and dark mode, and keep text readable against its background (a contrast of at least 4.5:1).
-
-## Engine and content
-
-| Yours (content) | The engine (from this template) |
-|---|---|
-| `fdp.config.json`, `fdp/`, `assets/`, `README.md`, `PERSISTENCE.md` | `scripts/`, `site/`, `.github/`, `fair/tests.txt`, `CONTRIBUTING.md`, `CLAUDE.md`. The full list is in [`.fdp-engine`](.fdp-engine). |
-
-Engine files read everything instance-specific from `fdp.config.json` (via `scripts/fdpconfig.py`), so the engine can be updated without touching your content:
-
-- **Automatically:** *Actions → Update engine* (also runs monthly) opens a pull request with the template's latest engine.
-
-  GitHub's built-in token cannot change workflow files. Add a repository secret `ENGINE_UPDATE_TOKEN` (a fine-grained token with Contents, Pull requests and Workflows write access) to include them; otherwise the pull request lists the workflow changes for you.
-- **Locally:** `scripts/update-engine.sh`, then review with `git diff` and commit.
-
-## Local preview
-
-```bash
-pip install rdflib pyshex
-python3 scripts/validate.py
-scripts/build-site.sh && python3 -m http.server -d _site 8000
-```
-
-## License
-
-The code is released under the [MIT](LICENSE) license. The FDP metadata is released under CC0 (see the index catalog).
+- **Deploys:** GitHub Pages deploys on every push to `main`. The FAIR assessment runs weekly and after deploys; the results are on the site under *FAIR tests*.
+- **IRIs:** all IRIs start with `https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/`. For persistent identifiers, register a w3id and run `scripts/set-base.sh https://w3id.org/<your-id>/`.
+- **More ecosystems:** see the others, or start another one, at <https://fdp.semscape.org/ecosystems/>.
+- **Engine:** the engine (scripts, viewer and workflows, listed in [`.fdp-engine`](.fdp-engine)) comes from the [FDP ecosystem template](https://github.com/LeanFDP/fdp-ecosystem-template). Get improvements with *Actions → Update engine*, or run `scripts/update-engine.sh`.

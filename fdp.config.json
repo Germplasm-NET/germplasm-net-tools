@@ -1,10 +1,10 @@
 {
   "$comment": "The one file that makes this FDP ecosystem yours. Engine code (scripts/, site/, workflows) reads everything instance-specific from here. In a copy made with 'Use this template', the first deploy fills in repository, siteUrl and baseIri.",
-  "name": "FDP Ecosystem Template",
-  "repository": "LeanFDP/fdp-ecosystem-template",
+  "name": "Germplasm Net Tools",
+  "repository": "Germplasm-NET/germplasm-net-tools",
   "branch": "main",
-  "siteUrl": "https://fdp.semscape.org/fdp-ecosystem-template/",
-  "baseIri": "https://raw.githubusercontent.com/LeanFDP/fdp-ecosystem-template/main/fdp/",
+  "siteUrl": "https://germplasm-net.github.io/germplasm-net-tools/",
+  "baseIri": "https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/",
   "indexFolder": "index",
   "headline": "Every way to get the *germplasm* data of this bank",
   "description": "The FAIR Data Point of a FLAIR-GG germplasm bank: its collections, and every way to query them (SPARQL endpoint and REST lookups), as found by the FLAIR-GG FDP Index and Virtual Platform.",
@@ -16,9 +16,9 @@
     "SPARQL"
   ],
   "maintainer": {
-    "name": "Andra Waagmeester",
-    "github": "andrawaag",
-    "orcid": "0000-0001-9773-4008"
+    "name": "",
+    "github": "markwilkinson",
+    "orcid": ""
   },
   "orcidForm": {
     "$comment": "Optional: the ORCID sign-in form in worker/ (see worker/README.md). url = the deployed worker; account = the GitHub account whose token the worker uses, so contributors.py credits the ORCID iD instead.",

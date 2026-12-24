@@ -9,7 +9,7 @@
 @prefix pim:     <http://www.w3.org/2000/10/swap/pim/doc#> .
 @prefix vcard:   <http://www.w3.org/2006/vcard/ns#> .
 @prefix ejp:     <https://w3id.org/ejp-rd/vocabulary#> .
-@prefix :        <https://raw.githubusercontent.com/LeanFDP/fdp-ecosystem-template/main/fdp/index/catalog.ttl#> .
+@prefix :        <https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/index/catalog.ttl#> .
 
 # The FAIR Data Point of one FLAIR-GG germplasm bank. Replace every XXX.
 #
@@ -22,27 +22,27 @@
 # This FDP is a hash IRI in this document, like every catalog, so it dereferences to this Turtle.
 :fdp
     a fdp:MetadataService, fdp:FAIRDataPoint, r3d:Repository ;
-    dcterms:title "FDP Ecosystem Template: XXX full name of the germplasm bank"@en ;
+    dcterms:title "Germplasm Net Tools: XXX full name of the germplasm bank"@en ;
     dcterms:description "XXX What the bank is, who runs it and what it conserves."@en ;
     dcterms:publisher :publisher-curator ;
     # Both addresses identify this FDP: the canonical IRI and the website that serves it (with text/turtle).
-    dcterms:identifier "https://raw.githubusercontent.com/LeanFDP/fdp-ecosystem-template/main/fdp/index/catalog.ttl#fdp" ,
-        "https://fdp.semscape.org/fdp-ecosystem-template/" ;
+    dcterms:identifier "https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/index/catalog.ttl#fdp" ,
+        "https://germplasm-net.github.io/germplasm-net-tools/" ;
     dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
-    dcat:landingPage <https://fdp.semscape.org/fdp-ecosystem-template/> ;
+    dcat:landingPage <https://germplasm-net.github.io/germplasm-net-tools/> ;
     dcat:contactPoint [ a vcard:Agent ; vcard:url <https://example.org/XXX-contact-page> ] ;
     dcat:keyword "Germplasm" ;
     ejp:vpConnection ejp:VPDiscoverable ;
-    pim:persistencePolicy <https://github.com/LeanFDP/fdp-ecosystem-template/blob/main/PERSISTENCE.md> ;
+    pim:persistencePolicy <https://github.com/Germplasm-NET/germplasm-net-tools/blob/main/PERSISTENCE.md> ;
     dcterms:modified "2026-12-21"^^xsd:date ;
-    dcterms:hasPart <https://raw.githubusercontent.com/LeanFDP/fdp-ecosystem-template/main/fdp/index/contributors.ttl> ;
+    dcterms:hasPart <https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/index/contributors.ttl> ;
     # The catalog documents themselves, for clients that follow LDP containment.
     ldp:contains
-        <https://raw.githubusercontent.com/LeanFDP/fdp-ecosystem-template/main/fdp/catalogs/catalog.ttl> ;
+        <https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/catalogs/catalog.ttl> ;
     fdp:hasCatalog
-        <https://raw.githubusercontent.com/LeanFDP/fdp-ecosystem-template/main/fdp/catalogs/catalog.ttl#catalog> ;
+        <https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/catalogs/catalog.ttl#catalog> ;
     fdp:metadataCatalog
-        <https://raw.githubusercontent.com/LeanFDP/fdp-ecosystem-template/main/fdp/catalogs/catalog.ttl#catalog> .
+        <https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/catalogs/catalog.ttl#catalog> .
 
-:publisher-curator a foaf:Person ; foaf:name "Mark Wilkinson" ; foaf:homepage <https://orcid.org/0000-0001-6960-357X> .
+:publisher-curator a foaf:Person ; foaf:name "markwilkinson" ; foaf:homepage <https://github.com/markwilkinson> .
