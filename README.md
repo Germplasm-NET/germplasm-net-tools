@@ -1,8 +1,20 @@
-# Germplasm Net Tools
+# Germplasm.NET MCP tools
 
 A static [FAIR Data Point](https://specs.fairdatapoint.org/) published from this repository and browsable at **<https://germplasm-net.github.io/germplasm-net-tools/>**.
 
-Each catalog describes one resource and every way to obtain it: portals, APIs, SPARQL endpoints, bulk files, cloud buckets and copies in aggregators. Each way is typed with an access method and comes with a "How to get it" recipe.
+It describes the tools of the [Germplasm.NET](https://github.com/wilkinsonlab/germplasm.net) MCP server, which AI agents use to answer questions about plant genetic resources. Each tool is its own `dcat:DataService` in [`fdp/catalogs/catalog.ttl`](fdp/catalogs/catalog.ttl), with:
+
+- its own `dcterms:type`, a class of the [FLAIR-GG Application Ontology](https://w3id.org/flair-gg-app/flair-gg-application-ontology.owl) under `MCP_tool`, so every tool is a separate, discoverable service;
+- `flair:mcpToolName`, the name to send in an MCP `tools/call` request (all the tools share one `dcat:endpointURL`);
+- `dcat:endpointDescription`, the tool's own OpenAPI document in [`fdp/openapi/`](fdp/openapi/), which describes that one call as a JSON-RPC POST.
+
+The OpenAPI documents are generated from the server's own tool definitions. After a release that changes a tool, regenerate them from the germplasm.net repository and commit them here:
+
+```bash
+cd germplasm.net/mcp && bundle exec ruby bin/write_tool_openapi.rb ../../germplasm-net-tools/fdp/openapi
+```
+
+A new tool also needs a new class in the application ontology and a new record here.
 
 ## Make it yours
 
@@ -14,6 +26,8 @@ Each catalog describes one resource and every way to obtain it: portals, APIs, S
 ## How it works
 
 - **Deploys:** GitHub Pages deploys on every push to `main`. The FAIR assessment runs weekly and after deploys; the results are on the site under *FAIR tests*.
-- **IRIs:** all IRIs start with `https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/`. For persistent identifiers, register a w3id and run `scripts/set-base.sh https://w3id.org/<your-id>/`.
+- **IRIs:** all IRIs start with `https://germplasm-net.github.io/germplasm-net-tools/fdp/`. For persistent identifiers, register a w3id and run `scripts/set-base.sh https://w3id.org/<your-id>/`.
 - **More ecosystems:** see the others, or start another one, at <https://fdp.semscape.org/ecosystems/>.
-- **Engine:** the engine (scripts, viewer and workflows, listed in [`.fdp-engine`](.fdp-engine)) comes from the [FDP ecosystem template](https://github.com/LeanFDP/fdp-ecosystem-template). Get improvements with *Actions → Update engine*, or run `scripts/update-engine.sh`.
+- **Engine:** the engine (scripts, viewer and workflows, listed in [`.fdp-engine`](.fdp-engine)) comes from the [FDP ecosystem template](https://github.com/LeanFDP/fdp-ecosystem-template), created by
+  Andra Waagmeester. The template's authors are credited for the engine; the records in `fdp/` are published
+  by this FDP's maintainers, and `fdp/index/contributors.ttl` lists only those who worked on them. Get improvements with *Actions → Update engine*, or run `scripts/update-engine.sh`.

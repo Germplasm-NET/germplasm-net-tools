@@ -1,19 +1,19 @@
 {
   "$comment": "The one file that makes this FDP ecosystem yours. Engine code (scripts/, site/, workflows) reads everything instance-specific from here. In a copy made with 'Use this template', the first deploy fills in repository, siteUrl and baseIri.",
-  "name": "Germplasm Net Tools",
+  "name": "Germplasm.NET MCP tools",
   "repository": "Germplasm-NET/germplasm-net-tools",
   "branch": "main",
   "siteUrl": "https://germplasm-net.github.io/germplasm-net-tools/",
-  "baseIri": "https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/",
+  "baseIri": "https://germplasm-net.github.io/germplasm-net-tools/fdp/",
   "indexFolder": "index",
-  "headline": "Every way to get the *germplasm* data of this bank",
-  "description": "The FAIR Data Point of a FLAIR-GG germplasm bank: its collections, and every way to query them (SPARQL endpoint and REST lookups), as found by the FLAIR-GG FDP Index and Virtual Platform.",
+  "headline": "The *tools* AI agents use for germplasm questions",
+  "description": "DCAT records of the tools of the Germplasm.NET MCP server: one data service per tool, each with its own type, the name to call it by, and an OpenAPI description of the call.",
   "keywords": [
     "FAIR Data Point",
-    "FLAIR-GG",
-    "germplasm",
-    "DCAT",
-    "SPARQL"
+    "Germplasm.NET",
+    "MCP",
+    "Model Context Protocol",
+    "DCAT"
   ],
   "maintainer": {
     "name": "",

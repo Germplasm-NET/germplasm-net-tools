@@ -1,110 +1,208 @@
-@prefix dcat:    <http://www.w3.org/ns/dcat#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
-@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
-@prefix vcard:   <http://www.w3.org/2006/vcard/ns#> .
-@prefix ejp:     <https://w3id.org/ejp-rd/vocabulary#> .
-@prefix edam:    <http://edamontology.org/> .
-@prefix flair:   <https://w3id.org/flair-gg-app/flair-gg-application-ontology.owl#> .
-@prefix am:      <https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/vocab/access-methods.ttl#> .
-@prefix this:    <https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/catalogs/catalog.ttl#> .
-
-# The collections of one FLAIR-GG germplasm bank: catalog -> dataset -> distribution -> data services.
-# Replace every XXX and every bank.example.org with the bank's own values.
+# The tools of the Germplasm.NET MCP server (https://github.com/wilkinsonlab/germplasm.net, mcp/),
+# one dcat:DataService per tool. This is fdp/catalogs/catalog.ttl of the Lean FDP
+# Germplasm-NET/germplasm-net-tools, harvested by the Germplasm.NET FDP Index. Prepared 2026-12-24.
 #
-# The Virtual Platform (VP) finds each data service through the FLAIR-GG FDP Index. It needs, on every
-# dcat:DataService: dcterms:title, dcat:endpointURL, dcat:endpointDescription (an OpenAPI document),
-# dcterms:type (one of the FLAIR-GG service types below) and ejp:vpConnection ejp:VPDiscoverable.
-# dcat:theme and dcat:keyword feed the VP's search: the species (World Flora Online IRIs and names).
+# Every tool has its OWN dcterms:type (a class of the FLAIR-GG Application Ontology, child of
+# flair:MCP_tool), so each one is a separate, modular data service, as the FLAIR-GG Virtual Platform (VP)
+# expects. All the tools share one dcat:endpointURL (the MCP server); flair:mcpToolName gives the name to
+# send in an MCP tools/call request. dcat:endpointDescription is the tool's own OpenAPI document
+# (../openapi/<tool>.json), describing that one call as a JSON-RPC POST; it is generated from the
+# server's own tool definitions by mcp/bin/write_tool_openapi.rb in the germplasm.net repository.
+# Every record repeats contact point, language, theme, licence and publisher, because the index's
+# minimum requirements (FAIR Champion) want them on data services too.
 
-this:catalog
-    a dcat:Catalog ;
-    dcterms:title "Germplasm Bank Collections"@en ;
-    dcterms:description "Descriptions of the collections of germplasm available at the XXX"@en ;
-    dcterms:publisher this:publisher-bank ;
-    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ejp: <https://w3id.org/ejp-rd/vocabulary#> .
+@prefix flair: <https://w3id.org/flair-gg-app/flair-gg-application-ontology.owl#> .
+@prefix this: <https://germplasm-net.github.io/germplasm-net-tools/fdp/catalogs/catalog.ttl#> .
+
+<https://germplasm-net.github.io/germplasm-net-tools/fdp/catalogs/catalog.ttl> foaf:primaryTopic this:catalog .
+
+this:catalog a dcat:Catalog ;
+    dcterms:title "Germplasm.NET MCP tools"@en ;
+    dcterms:description "The tools of the Germplasm.NET MCP server, one data service each: what each tool does, its type, the name to call it by, and an OpenAPI description of the call. AI agents use them to answer questions about plant genetic resources and their conservation."@en ;
+    dcterms:publisher this:germplasm-net ;
+    dcterms:license <http://creativecommons.org/publicdomain/zero/1.0/> ;
+    dcterms:issued "2026-12-24"^^xsd:date ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
     dcterms:accessRights this:access-open ;
-    dcat:landingPage <https://example.org/XXX-bank-home-page> ;
+    dcat:landingPage <https://germplasm-net.github.io/germplasm-net-tools/> ;
     dcat:contactPoint this:contact ;
-    dcat:keyword "Germplasm" ;
-    dcat:theme <https://schema.org/catalog> ;
+    dcat:keyword "MCP", "Model Context Protocol", "AI agents", "germplasm" ;
+    dcat:theme flair:MCP_tool ;
     ejp:vpConnection ejp:VPDiscoverable ;
-    dcat:dataset this:dataset .
+    dcat:service this:species_location, this:iucn_endangerment_status, this:collection_timing, this:map_layers, this:assign_units, this:wfo_name_match, this:keyword_search, this:sparql_query .
 
-this:dataset
-    a dcat:Dataset ;
-    dcterms:title "XXX germplasm collections"@en ;
-    dcterms:description "Metadata snapshot of the XXX collections, taken in XXX month year"@en ;
-    dcat:version "XXX month year" ;
-    dcterms:publisher this:publisher-bank ;
-    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
+# ---- Shared by the records below -----------------------------------------------------------------
+
+this:contact a vcard:Agent ; vcard:fn "Germplasm.NET" ; vcard:url <https://github.com/wilkinsonlab/germplasm.net> .
+this:germplasm-net a foaf:Organization ; foaf:name "Germplasm.NET" ; foaf:homepage <https://github.com/wilkinsonlab/germplasm.net> .
+this:access-open a dcterms:RightsStatement ; dcterms:description "Open: the MCP server needs no login. Each answer names its sources and keeps their licences."@en .
+this:mcp-licence a dcterms:LicenseDocument ;
+    dcterms:description "The server's code is MIT-licensed (https://github.com/wilkinsonlab/germplasm.net/blob/main/LICENSE). The data in each answer comes from the sources it names, under their own licences."@en .
+<https://modelcontextprotocol.io/specification/2025-06-18> a dcterms:Standard ;
+    dcterms:title "Model Context Protocol, specification 2025-06-18"@en .
+
+this:species_location a dcat:DataService ;
+    dcterms:title "Germplasm.NET MCP tool: species_location"@en ;
+    dcterms:description "Finds where a plant species was collected: the collecting-site coordinates of every sample of it held by FLAIR-GG banks."@en ;
+    dcterms:type flair:MCP_species_location ;
+    dcat:theme flair:MCP_species_location ;
+    flair:mcpToolName "species_location" ;
+    dcat:keyword "collecting site", "coordinates", "germplasm" ;
+    dcat:endpointURL <https://vp.linkeddata.systems/mcp> ;
+    dcat:endpointDescription <https://germplasm-net.github.io/germplasm-net-tools/fdp/openapi/species_location.json> ;
+    dcterms:conformsTo <https://modelcontextprotocol.io/specification/2025-06-18> ;
+    dcat:landingPage <https://github.com/wilkinsonlab/germplasm.net/tree/main/mcp> ;
+    dcat:servesDataset <https://flair-gg.github.io/bgusal-fdp/fdp/catalogs/catalog.ttl#dataset>, <https://flair-gg.github.io/jbclm-fdp/fdp/catalogs/catalog.ttl#dataset>, <https://flair-gg.github.io/jbo-fdp/fdp/catalogs/catalog.ttl#dataset>, <https://flair-gg.github.io/jbs-fdp/fdp/catalogs/catalog.ttl#dataset>, <https://flair-gg.github.io/urjc-fdp/fdp/catalogs/catalog.ttl#dataset> ;
+    dcterms:publisher this:germplasm-net ;
+    dcat:contactPoint this:contact ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license this:mcp-licence ;
     dcterms:accessRights this:access-open ;
-    dcat:contactPoint this:contact ;
-    # One World Flora Online IRI per species in dcat:theme and its name in dcat:keyword.
-    dcat:theme <https://list.worldfloraonline.org/wfo-0000000000> ;
-    dcat:keyword "XXX species name" ;
-    ejp:vpConnection ejp:VPDiscoverable ;
-    dcat:distribution this:distribution-sparql .
-
-this:distribution-sparql
-    a dcat:Distribution ;
-    dcterms:title "XXX Germplasm SPARQL distribution"@en ;
-    dcterms:description "How to get it: send SPARQL 1.1 queries to https://bank.example.org/repositories/germplasm. The bank's REST lookups are listed as further access services."@en ;
-    dcterms:type am:sparql-endpoint ;
-    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
-    dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ;
-    dcat:accessURL <https://bank.example.org/repositories/germplasm> ;
-    dcat:accessService this:service-sparql , this:service-iucn , this:service-species-location .
-
-this:service-sparql
-    a dcat:DataService ;
-    dcterms:title "XXX Germplasm SPARQL Endpoint"@en ;
-    dcterms:description "The XXX germplasm SPARQL endpoint, for collection passport data"@en ;
-    dcterms:type edam:format_3790 ;
-    dcat:theme edam:format_3790 ;
-    dcat:keyword "Germplasm" , "SPARQL" ;
-    dcat:endpointURL <https://bank.example.org/repositories/germplasm> ;
-    dcat:endpointDescription <https://wilkinsonlab.github.io/FLAIR-GG/VP/interfaces/XXX-germplasm-sparql.yaml> ;
-    dcat:servesDataset this:dataset ;
-    dcterms:publisher this:publisher-bank ;
-    dcat:contactPoint this:contact ;
+    dcterms:issued "2026-12-22"^^xsd:date ;
     ejp:vpConnection ejp:VPDiscoverable .
 
-this:service-iucn
-    a dcat:DataService ;
-    dcterms:title "IUCN Risk Categorization Lookup"@en ;
-    dcterms:description "Looks up the species in the germplasm bank that are at-risk (IUCN categories \"Vulnerable\", \"Endangered\", \"Critically endangered\")"@en ;
-    dcterms:type flair:IUCN_categorization ;
-    dcat:theme flair:IUCN_categorization ;
-    dcat:keyword "IUCN" , "at-risk species" , "endangered" ;
-    dcat:endpointURL <https://bank.example.org/api-local/IUCN_categories> ;
-    dcat:endpointDescription <https://bank.example.org/api-local/swagger> ;
-    dcat:landingPage <https://bank.example.org/api-local/#/IUCN_categories/get_IUCN_categories> ;
-    dcat:servesDataset this:dataset ;
-    dcterms:publisher this:publisher-bank ;
+this:iucn_endangerment_status a dcat:DataService ;
+    dcterms:title "Germplasm.NET MCP tool: iucn_endangerment_status"@en ;
+    dcterms:description "Gets the IUCN Red List categories that every FLAIR-GG germplasm bank currently lists for its species. No parameters."@en ;
+    dcterms:type flair:MCP_iucn_endangerment_status ;
+    dcat:theme flair:MCP_iucn_endangerment_status ;
+    flair:mcpToolName "iucn_endangerment_status" ;
+    dcat:keyword "IUCN", "Red List", "endangered species" ;
+    dcat:endpointURL <https://vp.linkeddata.systems/mcp> ;
+    dcat:endpointDescription <https://germplasm-net.github.io/germplasm-net-tools/fdp/openapi/iucn_endangerment_status.json> ;
+    dcterms:conformsTo <https://modelcontextprotocol.io/specification/2025-06-18> ;
+    dcat:landingPage <https://github.com/wilkinsonlab/germplasm.net/tree/main/mcp> ;
+    dcat:servesDataset <https://flair-gg.github.io/bgusal-fdp/fdp/catalogs/catalog.ttl#dataset>, <https://flair-gg.github.io/jbclm-fdp/fdp/catalogs/catalog.ttl#dataset>, <https://flair-gg.github.io/jbo-fdp/fdp/catalogs/catalog.ttl#dataset>, <https://flair-gg.github.io/jbs-fdp/fdp/catalogs/catalog.ttl#dataset>, <https://flair-gg.github.io/urjc-fdp/fdp/catalogs/catalog.ttl#dataset> ;
+    dcterms:publisher this:germplasm-net ;
     dcat:contactPoint this:contact ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license this:mcp-licence ;
+    dcterms:accessRights this:access-open ;
+    dcterms:issued "2026-12-22"^^xsd:date ;
     ejp:vpConnection ejp:VPDiscoverable .
 
-this:service-species-location
-    a dcat:DataService ;
-    dcterms:title "Collecting Site Coordinates by Species Name Lookup"@en ;
-    dcterms:description "Looks up the coordinates of all collecting sites for a specific species name in a germplasm bank. Compatible with GBIF and World Flora Online names."@en ;
-    dcterms:type flair:Coordinates_by_species ;
-    dcat:theme flair:Coordinates_by_species ;
-    dcat:keyword "Collecting site" , "Coordinates" ;
-    dcat:endpointURL <https://bank.example.org/api-local/species_location> ;
-    dcat:endpointDescription <https://bank.example.org/api-local/swagger> ;
-    dcat:servesDataset this:dataset ;
-    dcterms:publisher this:publisher-bank ;
+this:collection_timing a dcat:DataService ;
+    dcterms:title "Germplasm.NET MCP tool: collection_timing"@en ;
+    dcterms:description "Monthly flowering, fruiting and seed records, with coordinates, for a plant species in Spanish areas. Use only to plan collecting trips."@en ;
+    dcterms:type flair:MCP_collection_timing ;
+    dcat:theme flair:MCP_collection_timing ;
+    flair:mcpToolName "collection_timing" ;
+    dcat:keyword "phenology", "collecting trips", "flowering", "seeds" ;
+    dcat:endpointURL <https://vp.linkeddata.systems/mcp> ;
+    dcat:endpointDescription <https://germplasm-net.github.io/germplasm-net-tools/fdp/openapi/collection_timing.json> ;
+    dcterms:conformsTo <https://modelcontextprotocol.io/specification/2025-06-18> ;
+    dcat:landingPage <https://github.com/wilkinsonlab/germplasm.net/tree/main/mcp> ;
+    dcat:servesDataset <https://flair-gg.github.io/bgusal-fdp/fdp/catalogs/catalog.ttl#dataset>, <https://flair-gg.github.io/jbclm-fdp/fdp/catalogs/catalog.ttl#dataset>, <https://flair-gg.github.io/jbo-fdp/fdp/catalogs/catalog.ttl#dataset>, <https://flair-gg.github.io/jbs-fdp/fdp/catalogs/catalog.ttl#dataset>, <https://flair-gg.github.io/urjc-fdp/fdp/catalogs/catalog.ttl#dataset> ;
+    dcterms:publisher this:germplasm-net ;
     dcat:contactPoint this:contact ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license this:mcp-licence ;
+    dcterms:accessRights this:access-open ;
+    dcterms:issued "2026-12-22"^^xsd:date ;
     ejp:vpConnection ejp:VPDiscoverable .
 
-this:publisher-bank a foaf:Organization ; foaf:name "XXX full name of the germplasm bank"@es ; foaf:homepage <https://example.org/XXX-bank-home-page> .
-this:contact a vcard:Agent ; vcard:url <https://example.org/XXX-contact-page> .
-this:access-open a dcterms:RightsStatement ; dcterms:description "This resource has no access restriction"@en .
+this:map_layers a dcat:DataService ;
+    dcterms:title "Germplasm.NET MCP tool: map_layers"@en ;
+    dcterms:description "Lists the maps (layers) that points can be placed in, e.g. provinces, protected sites or vegetation series. Use it before assign_units."@en ;
+    dcterms:type flair:MCP_map_layers ;
+    dcat:theme flair:MCP_map_layers ;
+    flair:mcpToolName "map_layers" ;
+    dcat:keyword "map layers", "gap analysis", "DCAT" ;
+    dcat:endpointURL <https://vp.linkeddata.systems/mcp> ;
+    dcat:endpointDescription <https://germplasm-net.github.io/germplasm-net-tools/fdp/openapi/map_layers.json> ;
+    dcterms:conformsTo <https://modelcontextprotocol.io/specification/2025-06-18> ;
+    dcat:landingPage <https://github.com/wilkinsonlab/germplasm.net/tree/main/mcp> ;
+    dcat:servesDataset <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#gadm-esp-2>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#gadm-esp-4>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#natura2000-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-peninsula>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-canarias>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#provenance-regions-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#precipitation-es> ;
+    dcterms:publisher this:germplasm-net ;
+    dcat:contactPoint this:contact ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license this:mcp-licence ;
+    dcterms:accessRights this:access-open ;
+    dcterms:issued "2026-12-24"^^xsd:date ;
+    ejp:vpConnection ejp:VPDiscoverable .
+
+this:assign_units a dcat:DataService ;
+    dcterms:title "Germplasm.NET MCP tool: assign_units"@en ;
+    dcterms:description "Places points (collecting sites, occurrences) in the units of a map layer, e.g. which province or protected site each point is in."@en ;
+    dcterms:type flair:MCP_assign_units ;
+    dcat:theme flair:MCP_assign_units ;
+    flair:mcpToolName "assign_units" ;
+    dcat:keyword "map layers", "gap analysis", "administrative units", "protected sites" ;
+    dcat:endpointURL <https://vp.linkeddata.systems/mcp> ;
+    dcat:endpointDescription <https://germplasm-net.github.io/germplasm-net-tools/fdp/openapi/assign_units.json> ;
+    dcterms:conformsTo <https://modelcontextprotocol.io/specification/2025-06-18> ;
+    dcat:landingPage <https://github.com/wilkinsonlab/germplasm.net/tree/main/mcp> ;
+    dcat:servesDataset <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#gadm-esp-2>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#gadm-esp-4>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#natura2000-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-peninsula>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-canarias>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#provenance-regions-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#precipitation-es> ;
+    dcterms:publisher this:germplasm-net ;
+    dcat:contactPoint this:contact ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license this:mcp-licence ;
+    dcterms:accessRights this:access-open ;
+    dcterms:issued "2026-12-24"^^xsd:date ;
+    ejp:vpConnection ejp:VPDiscoverable .
+
+this:wfo_name_match a dcat:DataService ;
+    dcterms:title "Germplasm.NET MCP tool: wfo_name_match"@en ;
+    dcterms:description "Gets World Flora Online (WFO) taxon IDs for a list of plant scientific names. Use only when WFO IDs are required."@en ;
+    dcterms:type flair:MCP_wfo_name_match ;
+    dcat:theme flair:MCP_wfo_name_match ;
+    flair:mcpToolName "wfo_name_match" ;
+    dcat:keyword "plant names", "World Flora Online", "taxonomy" ;
+    dcat:endpointURL <https://vp.linkeddata.systems/mcp> ;
+    dcat:endpointDescription <https://germplasm-net.github.io/germplasm-net-tools/fdp/openapi/wfo_name_match.json> ;
+    dcterms:conformsTo <https://modelcontextprotocol.io/specification/2025-06-18> ;
+    dcat:landingPage <https://github.com/wilkinsonlab/germplasm.net/tree/main/mcp> ;
+    dcterms:publisher this:germplasm-net ;
+    dcat:contactPoint this:contact ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license this:mcp-licence ;
+    dcterms:accessRights this:access-open ;
+    dcterms:issued "2026-12-22"^^xsd:date ;
+    ejp:vpConnection ejp:VPDiscoverable .
+
+this:keyword_search a dcat:DataService ;
+    dcterms:title "Germplasm.NET MCP tool: keyword_search"@en ;
+    dcterms:description "Searches the FLAIR-GG germplasm-bank network for catalogs, datasets and data services whose metadata contains a keyword."@en ;
+    dcterms:type flair:MCP_keyword_search ;
+    dcat:theme flair:MCP_keyword_search ;
+    flair:mcpToolName "keyword_search" ;
+    dcat:keyword "metadata search", "FAIR Data Point", "germplasm banks" ;
+    dcat:endpointURL <https://vp.linkeddata.systems/mcp> ;
+    dcat:endpointDescription <https://germplasm-net.github.io/germplasm-net-tools/fdp/openapi/keyword_search.json> ;
+    dcterms:conformsTo <https://modelcontextprotocol.io/specification/2025-06-18> ;
+    dcat:landingPage <https://github.com/wilkinsonlab/germplasm.net/tree/main/mcp> ;
+    dcterms:publisher this:germplasm-net ;
+    dcat:contactPoint this:contact ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license this:mcp-licence ;
+    dcterms:accessRights this:access-open ;
+    dcterms:issued "2026-12-22"^^xsd:date ;
+    ejp:vpConnection ejp:VPDiscoverable .
+
+this:sparql_query a dcat:DataService ;
+    dcterms:title "Germplasm.NET MCP tool: sparql_query"@en ;
+    dcterms:description "[EXPERIMENTAL] Runs a read-only SPARQL SELECT query on the FLAIR-GG FDP Index, for what keyword_search cannot answer."@en ;
+    dcterms:type flair:MCP_sparql_query ;
+    dcat:theme flair:MCP_sparql_query ;
+    flair:mcpToolName "sparql_query" ;
+    dcat:keyword "SPARQL", "FAIR Data Point", "metadata" ;
+    dcat:endpointURL <https://vp.linkeddata.systems/mcp> ;
+    dcat:endpointDescription <https://germplasm-net.github.io/germplasm-net-tools/fdp/openapi/sparql_query.json> ;
+    dcterms:conformsTo <https://modelcontextprotocol.io/specification/2025-06-18> ;
+    dcat:landingPage <https://github.com/wilkinsonlab/germplasm.net/tree/main/mcp> ;
+    dcterms:publisher this:germplasm-net ;
+    dcat:contactPoint this:contact ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license this:mcp-licence ;
+    dcterms:accessRights this:access-open ;
+    dcterms:issued "2026-12-22"^^xsd:date ;
+    ejp:vpConnection ejp:VPDiscoverable .
 
 # Identifiers that FAIR tests look for: the canonical IRI and the address on the website.
-this:catalog dcterms:identifier "https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/catalogs/catalog.ttl#catalog" , "https://germplasm-net.github.io/germplasm-net-tools/fdp/catalogs/catalog.ttl#catalog" .
-<https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/catalogs/catalog.ttl> foaf:primaryTopic this:catalog .
+this:catalog dcterms:identifier "https://germplasm-net.github.io/germplasm-net-tools/fdp/catalogs/catalog.ttl#catalog" .

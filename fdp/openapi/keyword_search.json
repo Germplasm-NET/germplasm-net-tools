@@ -1,0 +1,130 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Germplasm.NET MCP tool: keyword_search",
+    "version": "0.2.0",
+    "description": "Searches the FLAIR-GG germplasm-bank network for catalogs, datasets and data services whose metadata contains a keyword.\n\nCase-insensitive; matches titles, descriptions and keywords. Returns basic resource info only (no contact/curator details) - for \"who do I contact\" questions or anything else beyond a simple keyword match, use sparql_query instead, if this server offers it.\n\nReturns a JSON array, one object per matching resource: resource (its URL), title, type (DCAT class URI), typetag (catalog, dataset, distribution, dataservice...), source and contact (often empty).\n\nThis tool is one tool of a Model Context Protocol (MCP 2025-06-18) server. MCP clients call it with tools/call; this document describes that one call as a plain JSON-RPC 2.0 POST, for clients that read OpenAPI."
+  },
+  "servers": [
+    {
+      "url": "https://vp.linkeddata.systems"
+    }
+  ],
+  "paths": {
+    "/mcp": {
+      "post": {
+        "operationId": "keyword_search",
+        "summary": "FLAIR-GG keyword search",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "id",
+                  "method",
+                  "params"
+                ],
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "enum": [
+                      "2.0"
+                    ]
+                  },
+                  "id": {
+                    "type": "integer",
+                    "description": "Any number; the response repeats it."
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "tools/call"
+                    ]
+                  },
+                  "params": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "arguments"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "enum": [
+                          "keyword_search"
+                        ]
+                      },
+                      "arguments": {
+                        "type": "object",
+                        "properties": {
+                          "keyword": {
+                            "type": "string",
+                            "description": "The term to search for, e.g. \"Narcissus\""
+                          }
+                        },
+                        "required": [
+                          "keyword"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A JSON-RPC 2.0 response. On success, result.content[0].text holds the tool's answer as JSON; result.isError is true when the tool reports a problem the caller can fix.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonrpc": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "content": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "isError": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "error": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-mcp": {
+    "tool": "keyword_search",
+    "protocolVersion": "2025-06-18",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "FLAIR-GG keyword search"
+    }
+  }
+}

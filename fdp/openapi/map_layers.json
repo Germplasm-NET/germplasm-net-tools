@@ -1,0 +1,141 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Germplasm.NET MCP tool: map_layers",
+    "version": "0.2.0",
+    "description": "Lists the maps (layers) that points can be placed in, e.g. provinces, protected sites or vegetation series. Use it before assign_units.\n\nEach layer is a map of areas (units: provinces, municipalities, Natura 2000 sites, vegetation series, provenance regions...) or of values (e.g. rainfall), described in the Germplasm.NET FDP Index and read from its publisher's own files when used. New maps appear here when they are registered; do not assume a map exists until this tool lists it.\n\nGive bounding_box to list only the maps that cover your points' area, and words or theme to narrow further. With no parameters, every registered map is listed.\n\nEach layer gives: layer (its identifier: pass it to assign_units exactly as given), title, unit_kind (what one unit is), publisher, license (tell the user, and acknowledge the publisher when results are used), covers (the area it covers: [west, south, east, north]), formats (how this server can read it; \"unsupported\" ones cannot be used yet).\n\nThis tool is one tool of a Model Context Protocol (MCP 2025-06-18) server. MCP clients call it with tools/call; this document describes that one call as a plain JSON-RPC 2.0 POST, for clients that read OpenAPI."
+  },
+  "servers": [
+    {
+      "url": "https://vp.linkeddata.systems"
+    }
+  ],
+  "paths": {
+    "/mcp": {
+      "post": {
+        "operationId": "map_layers",
+        "summary": "Maps to place points in",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "id",
+                  "method",
+                  "params"
+                ],
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "enum": [
+                      "2.0"
+                    ]
+                  },
+                  "id": {
+                    "type": "integer",
+                    "description": "Any number; the response repeats it."
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "tools/call"
+                    ]
+                  },
+                  "params": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "arguments"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "enum": [
+                          "map_layers"
+                        ]
+                      },
+                      "arguments": {
+                        "type": "object",
+                        "properties": {
+                          "bounding_box": {
+                            "type": "array",
+                            "items": {
+                              "type": "number"
+                            },
+                            "minItems": 4,
+                            "maxItems": 4,
+                            "description": "The area of your points: [west, south, east, north] in decimal degrees, e.g. [-4.0, 40.0, -3.5, 40.6]. Only maps covering it are listed."
+                          },
+                          "words": {
+                            "type": "string",
+                            "description": "Words that must all appear in the title, description or unit kind, e.g. \"vegetation\" or \"province\"."
+                          },
+                          "theme": {
+                            "type": "string",
+                            "description": "An INSPIRE theme code, e.g. \"au\" (administrative units), \"ps\" (protected sites), \"br\" (bio-geographical regions), \"mf\" (meteorological features)."
+                          }
+                        },
+                        "required": []
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A JSON-RPC 2.0 response. On success, result.content[0].text holds the tool's answer as JSON; result.isError is true when the tool reports a problem the caller can fix.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonrpc": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "content": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "isError": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "error": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-mcp": {
+    "tool": "map_layers",
+    "protocolVersion": "2025-06-18",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "Maps to place points in"
+    }
+  }
+}

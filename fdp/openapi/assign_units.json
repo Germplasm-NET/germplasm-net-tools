@@ -1,0 +1,155 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Germplasm.NET MCP tool: assign_units",
+    "version": "0.2.0",
+    "description": "Places points (collecting sites, occurrences) in the units of a map layer, e.g. which province or protected site each point is in.\n\nUse map_layers first to choose the layer, then pass its identifier here with your points (decimal latitude and longitude). The map is read from its publisher's own files or web service.\n\nThe answer:\n- summary: how many points, how many fell in at least one unit, how many in none (at sea, outside the map), and units: each unit with its label and number of points, most first. A point can be in several units when units overlap (Natura 2000 sites do).\n- points: each point with its units, when there are at most 100 points; otherwise only in the saved CSV.\n- source: the map used (layer, title, publisher, license, the distribution and the file's address, when it was retrieved). Tell the user which map was used and acknowledge its publisher and licence.\n- notes: things to tell the user, e.g. that a source was down and another, or an older copy, was used.\n- files: key, assignments_csv (one row per point and unit), answer_json and nanopub (where the results came from). Write the key out in full as \"Notebook key\". files is null when this server keeps no files.\n\nThis tool is one tool of a Model Context Protocol (MCP 2025-06-18) server. MCP clients call it with tools/call; this document describes that one call as a plain JSON-RPC 2.0 POST, for clients that read OpenAPI."
+  },
+  "servers": [
+    {
+      "url": "https://vp.linkeddata.systems"
+    }
+  ],
+  "paths": {
+    "/mcp": {
+      "post": {
+        "operationId": "assign_units",
+        "summary": "Which area each point is in",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "id",
+                  "method",
+                  "params"
+                ],
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "enum": [
+                      "2.0"
+                    ]
+                  },
+                  "id": {
+                    "type": "integer",
+                    "description": "Any number; the response repeats it."
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "tools/call"
+                    ]
+                  },
+                  "params": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "arguments"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "enum": [
+                          "assign_units"
+                        ]
+                      },
+                      "arguments": {
+                        "type": "object",
+                        "properties": {
+                          "layer": {
+                            "type": "string",
+                            "description": "The layer identifier, exactly as map_layers gives it."
+                          },
+                          "points": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 5000,
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "latitude",
+                                "longitude"
+                              ],
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "latitude": {
+                                  "type": "number"
+                                },
+                                "longitude": {
+                                  "type": "number"
+                                }
+                              }
+                            },
+                            "description": "The points: [{\"id\": \"BGV001\", \"latitude\": 40.41, \"longitude\": -3.70}, ...]. id is optional (your own label, e.g. an accession number)."
+                          }
+                        },
+                        "required": [
+                          "layer",
+                          "points"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A JSON-RPC 2.0 response. On success, result.content[0].text holds the tool's answer as JSON; result.isError is true when the tool reports a problem the caller can fix.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonrpc": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "result": {
+                      "type": "object",
+                      "properties": {
+                        "content": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "isError": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "error": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-mcp": {
+    "tool": "assign_units",
+    "protocolVersion": "2025-06-18",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "title": "Which area each point is in"
+    }
+  }
+}

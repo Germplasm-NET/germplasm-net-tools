@@ -9,9 +9,11 @@
 @prefix pim:     <http://www.w3.org/2000/10/swap/pim/doc#> .
 @prefix vcard:   <http://www.w3.org/2006/vcard/ns#> .
 @prefix ejp:     <https://w3id.org/ejp-rd/vocabulary#> .
-@prefix :        <https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/index/catalog.ttl#> .
+@prefix :        <https://germplasm-net.github.io/germplasm-net-tools/fdp/index/catalog.ttl#> .
 
-# The FAIR Data Point of one FLAIR-GG germplasm bank. Replace every XXX.
+# The FAIR Data Point of the Germplasm.NET MCP tools: one DCAT data service per tool of the
+# Germplasm.NET MCP server, each with its own dcterms:type, so every tool is a separate, discoverable
+# service. Built from the FLAIR-GG FDP ecosystem template; the tool records are in ../catalogs/catalog.ttl.
 #
 # FLAIR-GG additions to the Lean FDP template, so the FLAIR-GG FDP Index and Virtual Platform (VP)
 # see this FDP as they saw the bank's old reference-implementation FDP:
@@ -22,27 +24,30 @@
 # This FDP is a hash IRI in this document, like every catalog, so it dereferences to this Turtle.
 :fdp
     a fdp:MetadataService, fdp:FAIRDataPoint, r3d:Repository ;
-    dcterms:title "Germplasm Net Tools: XXX full name of the germplasm bank"@en ;
-    dcterms:description "XXX What the bank is, who runs it and what it conserves."@en ;
+    dcterms:title "Germplasm.NET MCP tools"@en ;
+    dcterms:description "DCAT records of the tools of the Germplasm.NET Model Context Protocol (MCP) server, which AI agents use to answer questions about plant genetic resources: germplasm-bank collections, plant names, where and when species are found, their conservation status, and the map layers that collecting sites fall in. One data service per tool, each with its own type and its own OpenAPI description."@en ;
     dcterms:publisher :publisher-curator ;
     # Both addresses identify this FDP: the canonical IRI and the website that serves it (with text/turtle).
-    dcterms:identifier "https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/index/catalog.ttl#fdp" ,
+    dcterms:identifier "https://germplasm-net.github.io/germplasm-net-tools/fdp/index/catalog.ttl#fdp" ,
         "https://germplasm-net.github.io/germplasm-net-tools/" ;
     dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
     dcat:landingPage <https://germplasm-net.github.io/germplasm-net-tools/> ;
-    dcat:contactPoint [ a vcard:Agent ; vcard:url <https://example.org/XXX-contact-page> ] ;
-    dcat:keyword "Germplasm" ;
+    dcat:contactPoint [ a vcard:Agent ; vcard:url <https://github.com/wilkinsonlab/germplasm.net> ] ;
+    dcat:keyword "Germplasm", "MCP", "Model Context Protocol", "AI agents" ;
+    # FAIR Champion requires dcat:theme: the FLAIR-GG service type all the tools share.
+    dcat:theme <https://w3id.org/flair-gg-app/flair-gg-application-ontology.owl#MCP_tool> ;
     ejp:vpConnection ejp:VPDiscoverable ;
     pim:persistencePolicy <https://github.com/Germplasm-NET/germplasm-net-tools/blob/main/PERSISTENCE.md> ;
-    dcterms:modified "2026-12-21"^^xsd:date ;
-    dcterms:hasPart <https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/index/contributors.ttl> ;
+    dcterms:issued "2026-12-24"^^xsd:date ;
+    dcterms:modified "2026-12-24"^^xsd:date ;
+    dcterms:hasPart <https://germplasm-net.github.io/germplasm-net-tools/fdp/index/contributors.ttl> ;
     # The catalog documents themselves, for clients that follow LDP containment.
     ldp:contains
-        <https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/catalogs/catalog.ttl> ;
+        <https://germplasm-net.github.io/germplasm-net-tools/fdp/catalogs/catalog.ttl> ;
     fdp:hasCatalog
-        <https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/catalogs/catalog.ttl#catalog> ;
+        <https://germplasm-net.github.io/germplasm-net-tools/fdp/catalogs/catalog.ttl#catalog> ;
     fdp:metadataCatalog
-        <https://raw.githubusercontent.com/Germplasm-NET/germplasm-net-tools/main/fdp/catalogs/catalog.ttl#catalog> .
+        <https://germplasm-net.github.io/germplasm-net-tools/fdp/catalogs/catalog.ttl#catalog> .
 
 :publisher-curator a foaf:Person ; foaf:name "markwilkinson" ; foaf:homepage <https://github.com/markwilkinson> .
