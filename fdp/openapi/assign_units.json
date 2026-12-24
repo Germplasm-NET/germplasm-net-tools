@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Germplasm.NET tool: assign_units",
-    "version": "0.2.2",
-    "description": "Places points (collecting sites, occurrences) in the units of a map layer, e.g. which province or protected site each point is in.\n\nUse map_layers first to choose the layer, then pass its identifier here with your points (decimal latitude and longitude). The map is read from its publisher's own files or web service.\n\nThe answer:\n- summary: how many points, how many fell in at least one unit, how many in none (at sea, outside the map), and units: each unit with its label and number of points, most first. A point can be in several units when units overlap (Natura 2000 sites do).\n- points: each point with its units, when there are at most 100 points; otherwise only in the saved CSV.\n- source: the map used (layer, title, publisher, license, the distribution and the file's address, when it was retrieved). Tell the user which map was used and acknowledge its publisher and licence.\n- notes: things to tell the user, e.g. that a source was down and another, or an older copy, was used.\n- files: key, assignments_csv (one row per point and unit), answer_json and nanopub (where the results came from). Write the key out in full as \"Notebook key\". files is null when this server keeps no files.\n\nThe same function is also offered to AI agents as the MCP tool \"assign_units\" (see x-mcp)."
+    "version": "0.2.3",
+    "description": "Places points (collecting sites, occurrences) in the units of a map layer, e.g. which province or protected site each point is in.\n\nUse map_layers first to choose the layer, then pass its identifier here with your points (decimal latitude and longitude). The map is read from its publisher's own files or web service.\n\nThe answer:\n- summary: how many points, how many fell in at least one unit, how many in none (at sea, outside the map), and units: each unit with its label and number of points, most first. A point can be in several units when units overlap (Natura 2000 sites do).\n- points: each point with its units, when there are at most 100 points; otherwise only in the saved CSV.\n- source: the map used (layer, title, publisher, license, the distribution and the file's address, when it was retrieved). Tell the user which map was used and acknowledge its publisher and licence.\n- notes: things to tell the user, e.g. that a source was down and another, or an older copy, was used.\n- files: key, assignments_csv (one row per point and unit), answer_json and nanopub (where the results came from). Write the key out in full as \"Notebook key\". files is null when this server keeps no files.\n\nThe same function is also offered to AI agents as the MCP tool \"assign_units\" (see x-mcp). Programs may also POST the arguments, as one JSON object, to the same address."
   },
   "servers": [
     {
@@ -96,131 +96,6 @@
             }
           }
         ],
-        "responses": {
-          "200": {
-            "description": "The tool's answer, as JSON.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "A problem with the arguments; the error message says what would work.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "502": {
-            "description": "A data source the tool relies on is down or answered badly.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "operationId": "assign_units_post",
-        "summary": "Which area each point is in (arguments as JSON)",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "layer": {
-                    "type": "string",
-                    "description": "The layer identifier, exactly as map_layers gives it."
-                  },
-                  "points": {
-                    "type": "array",
-                    "minItems": 1,
-                    "maxItems": 5000,
-                    "items": {
-                      "type": "object",
-                      "required": [
-                        "latitude",
-                        "longitude"
-                      ],
-                      "properties": {
-                        "id": {
-                          "type": "string"
-                        },
-                        "latitude": {
-                          "type": "number"
-                        },
-                        "longitude": {
-                          "type": "number"
-                        }
-                      }
-                    },
-                    "description": "The points: [{\"id\": \"BGV001\", \"latitude\": 40.41, \"longitude\": -3.70}, ...]. id is optional (your own label, e.g. an accession number)."
-                  }
-                },
-                "required": [
-                  "layer",
-                  "points"
-                ],
-                "example": {
-                  "layer": "https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#gadm-esp-2",
-                  "points": [
-                    {
-                      "id": "BGV001",
-                      "latitude": 40.41,
-                      "longitude": -3.7
-                    },
-                    {
-                      "id": "BGV002",
-                      "latitude": 41.65,
-                      "longitude": -0.88
-                    }
-                  ]
-                }
-              },
-              "examples": {
-                "two_points_to_provinces": {
-                  "summary": "Two points to provinces",
-                  "value": {
-                    "layer": "https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#gadm-esp-2",
-                    "points": [
-                      {
-                        "id": "BGV001",
-                        "latitude": 40.41,
-                        "longitude": -3.7
-                      },
-                      {
-                        "id": "BGV002",
-                        "latitude": 41.65,
-                        "longitude": -0.88
-                      }
-                    ]
-                  }
-                }
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
             "description": "The tool's answer, as JSON.",
