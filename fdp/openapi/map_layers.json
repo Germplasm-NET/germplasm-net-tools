@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Germplasm.NET tool: map_layers",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "description": "Lists the maps (layers) that points can be placed in, e.g. provinces, protected sites or vegetation series. Use it before assign_units.\n\nEach layer is a map of areas (units: provinces, municipalities, Natura 2000 sites, vegetation series, provenance regions...) or of values (e.g. rainfall), described in the Germplasm.NET FDP Index and read from its publisher's own files when used. New maps appear here when they are registered; do not assume a map exists until this tool lists it.\n\nGive bounding_box to list only the maps that cover your points' area, and words or theme to narrow further. With no parameters, every registered map is listed.\n\nEach layer gives: layer (its identifier: pass it to assign_units exactly as given), title, unit_kind (what one unit is), publisher, license (tell the user, and acknowledge the publisher when results are used), covers (the area it covers: [west, south, east, north]), formats (how this server can read it; \"unsupported\" ones cannot be used yet).\n\nThe same function is also offered to AI agents as the MCP tool \"map_layers\" (see x-mcp)."
   },
   "servers": [
@@ -23,13 +23,30 @@
             "description": "The area of your points: [west, south, east, north] in decimal degrees, e.g. [-4.0, 40.0, -3.5, 40.6]. Only maps covering it are listed.",
             "style": "form",
             "explode": true,
+            "examples": {
+              "province_maps_around_madrid": {
+                "summary": "Province maps around Madrid",
+                "value": [
+                  -4.0,
+                  40.0,
+                  -3.5,
+                  40.6
+                ]
+              }
+            },
             "schema": {
               "type": "array",
               "items": {
                 "type": "number"
               },
               "minItems": 4,
-              "maxItems": 4
+              "maxItems": 4,
+              "example": [
+                -4.0,
+                40.0,
+                -3.5,
+                40.6
+              ]
             }
           },
           {
@@ -37,8 +54,15 @@
             "in": "query",
             "required": false,
             "description": "Words that must all appear in the title, description or unit kind, e.g. \"vegetation\" or \"province\".",
+            "examples": {
+              "province_maps_around_madrid": {
+                "summary": "Province maps around Madrid",
+                "value": "province"
+              }
+            },
             "schema": {
-              "type": "string"
+              "type": "string",
+              "example": "province"
             }
           },
           {
@@ -46,8 +70,15 @@
             "in": "query",
             "required": false,
             "description": "An INSPIRE theme code, e.g. \"au\" (administrative units), \"ps\" (protected sites), \"br\" (bio-geographical regions), \"mf\" (meteorological features).",
+            "examples": {
+              "province_maps_around_madrid": {
+                "summary": "Province maps around Madrid",
+                "value": "au"
+              }
+            },
             "schema": {
-              "type": "string"
+              "type": "string",
+              "example": "au"
             }
           }
         ],
