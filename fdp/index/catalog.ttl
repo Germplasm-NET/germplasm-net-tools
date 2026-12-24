@@ -11,9 +11,9 @@
 @prefix ejp:     <https://w3id.org/ejp-rd/vocabulary#> .
 @prefix :        <https://germplasm-net.github.io/germplasm-net-tools/fdp/index/catalog.ttl#> .
 
-# The FAIR Data Point of the Germplasm.NET MCP tools: one DCAT data service per tool of the
-# Germplasm.NET MCP server, each with its own dcterms:type, so every tool is a separate, discoverable
-# service. Built from the FLAIR-GG FDP ecosystem template; the tool records are in ../catalogs/catalog.ttl.
+# The FAIR Data Point of the Germplasm.NET tools: one DCAT data service per function of the
+# Germplasm.NET server, each with its own dcterms:type, address and OpenAPI document, so every function
+# is a separate, discoverable service (also offered to AI agents as an MCP tool). Built from the FLAIR-GG FDP ecosystem template; the tool records are in ../catalogs/catalog.ttl.
 #
 # FLAIR-GG additions to the Lean FDP template, so the FLAIR-GG FDP Index and Virtual Platform (VP)
 # see this FDP as they saw the bank's old reference-implementation FDP:
@@ -24,8 +24,8 @@
 # This FDP is a hash IRI in this document, like every catalog, so it dereferences to this Turtle.
 :fdp
     a fdp:MetadataService, fdp:FAIRDataPoint, r3d:Repository ;
-    dcterms:title "Germplasm.NET MCP tools"@en ;
-    dcterms:description "DCAT records of the tools of the Germplasm.NET Model Context Protocol (MCP) server, which AI agents use to answer questions about plant genetic resources: germplasm-bank collections, plant names, where and when species are found, their conservation status, and the map layers that collecting sites fall in. One data service per tool, each with its own type and its own OpenAPI description."@en ;
+    dcterms:title "Germplasm.NET tools"@en ;
+    dcterms:description "DCAT records of the functions of the Germplasm.NET server, which answer questions about plant genetic resources: germplasm-bank collections, plant names, where and when species are found, their conservation status, and the map layers that collecting sites fall in. Each function is a data service of its own, with its own type, web address and OpenAPI description; AI agents also reach them as Model Context Protocol (MCP) tools."@en ;
     dcterms:publisher :publisher-curator ;
     # Both addresses identify this FDP: the canonical IRI and the website that serves it (with text/turtle).
     dcterms:identifier "https://germplasm-net.github.io/germplasm-net-tools/fdp/index/catalog.ttl#fdp" ,

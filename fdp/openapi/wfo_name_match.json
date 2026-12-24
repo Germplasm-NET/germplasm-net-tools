@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Germplasm.NET MCP tool: wfo_name_match",
-    "version": "0.2.0",
-    "description": "Gets World Flora Online (WFO) taxon IDs for a list of plant scientific names. Use only when WFO IDs are required.\n\nReturns one best-guess WFO ID and accepted WFO name per input, plus low-confidence alternatives where WFO is unsure. Use this tool only when WFO taxon IDs are required: the user asks for WFO IDs or a mapping to WFO, or brings a list of plant names from another source (another database, an old checklist, a different taxonomy) that must be converted to WFO taxonomy before it can be used with the other tools. Do not call it merely because a plant name appears in a question, to check spelling, or as a routine step before other tools: they take plain scientific names and need no WFO ID.\n\nSend the whole list in one call. A WFO ID (wfo-0000291202) or WFO URI is looked up directly and returns its name and accepted name. Only scientific names and WFO IDs are understood: other identifiers (GBIF keys, NCBI taxids, IPNI IDs) are not.\n\nReturns {\"source\", \"classification\", \"results\": [...]}, one result per input, in input order. Each result has:\n- input: what was sent.\n- confidence: high (WFO matched it exactly, or every candidate leads to the same accepted taxon), medium (WFO corrected the spelling, or several WFO names share this spelling and the accepted one was chosen), low (no WFO match; the closest-looking candidate was chosen), none (nothing found).\n- note: why, in plain words. Pass it on to the user whenever confidence is not high.\n- best_guess: {wfo_id, uri, name, name_with_authors, rank, role, accepted}. role is accepted, synonym or unplaced. accepted is the currently accepted WFO name for this taxon ({wfo_id, uri, name, name_with_authors, rank}), the same as best_guess itself when role is accepted, null when WFO places it nowhere. null when confidence is none.\n- low_confidence_alternatives: other WFO names the input may have meant, same shape as best_guess. These are only low-confidence possibilities, not matches: never treat one as the answer on your own. Show them to the user when confidence is medium or low and let the user decide which, if any, is meant.\n\nReport the mapping back as a table (input, WFO name, accepted name, confidence) and stop. Do not pass the results to another tool unless the user asks. If the user then wants to search the banks, the accepted name without authors (best_guess.accepted.name) is the name to search for; if that finds nothing, the matched name (best_guess.name) is worth trying, since a bank may hold the taxon under a synonym.\n\nThis tool is one tool of a Model Context Protocol (MCP 2025-06-18) server. MCP clients call it with tools/call; this document describes that one call as a plain JSON-RPC 2.0 POST, for clients that read OpenAPI."
+    "title": "Germplasm.NET tool: wfo_name_match",
+    "version": "0.2.1",
+    "description": "Gets World Flora Online (WFO) taxon IDs for a list of plant scientific names. Use only when WFO IDs are required.\n\nReturns one best-guess WFO ID and accepted WFO name per input, plus low-confidence alternatives where WFO is unsure. Use this tool only when WFO taxon IDs are required: the user asks for WFO IDs or a mapping to WFO, or brings a list of plant names from another source (another database, an old checklist, a different taxonomy) that must be converted to WFO taxonomy before it can be used with the other tools. Do not call it merely because a plant name appears in a question, to check spelling, or as a routine step before other tools: they take plain scientific names and need no WFO ID.\n\nSend the whole list in one call. A WFO ID (wfo-0000291202) or WFO URI is looked up directly and returns its name and accepted name. Only scientific names and WFO IDs are understood: other identifiers (GBIF keys, NCBI taxids, IPNI IDs) are not.\n\nReturns {\"source\", \"classification\", \"results\": [...]}, one result per input, in input order. Each result has:\n- input: what was sent.\n- confidence: high (WFO matched it exactly, or every candidate leads to the same accepted taxon), medium (WFO corrected the spelling, or several WFO names share this spelling and the accepted one was chosen), low (no WFO match; the closest-looking candidate was chosen), none (nothing found).\n- note: why, in plain words. Pass it on to the user whenever confidence is not high.\n- best_guess: {wfo_id, uri, name, name_with_authors, rank, role, accepted}. role is accepted, synonym or unplaced. accepted is the currently accepted WFO name for this taxon ({wfo_id, uri, name, name_with_authors, rank}), the same as best_guess itself when role is accepted, null when WFO places it nowhere. null when confidence is none.\n- low_confidence_alternatives: other WFO names the input may have meant, same shape as best_guess. These are only low-confidence possibilities, not matches: never treat one as the answer on your own. Show them to the user when confidence is medium or low and let the user decide which, if any, is meant.\n\nReport the mapping back as a table (input, WFO name, accepted name, confidence) and stop. Do not pass the results to another tool unless the user asks. If the user then wants to search the banks, the accepted name without authors (best_guess.accepted.name) is the name to search for; if that finds nothing, the matched name (best_guess.name) is worth trying, since a bank may hold the taxon under a synonym.\n\nThe same function is also offered to AI agents as the MCP tool \"wfo_name_match\" (see x-mcp)."
   },
   "servers": [
     {
@@ -11,106 +11,63 @@
     }
   ],
   "paths": {
-    "/mcp": {
-      "post": {
+    "/mcp/tools/wfo_name_match": {
+      "get": {
         "operationId": "wfo_name_match",
         "summary": "World Flora Online name matching",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "jsonrpc",
-                  "id",
-                  "method",
-                  "params"
-                ],
-                "properties": {
-                  "jsonrpc": {
-                    "type": "string",
-                    "enum": [
-                      "2.0"
-                    ]
-                  },
-                  "id": {
-                    "type": "integer",
-                    "description": "Any number; the response repeats it."
-                  },
-                  "method": {
-                    "type": "string",
-                    "enum": [
-                      "tools/call"
-                    ]
-                  },
-                  "params": {
-                    "type": "object",
-                    "required": [
-                      "name",
-                      "arguments"
-                    ],
-                    "properties": {
-                      "name": {
-                        "type": "string",
-                        "enum": [
-                          "wfo_name_match"
-                        ]
-                      },
-                      "arguments": {
-                        "type": "object",
-                        "properties": {
-                          "names": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            },
-                            "minItems": 1,
-                            "maxItems": 200,
-                            "description": "Plant scientific names, with or without authors, or WFO IDs/URIs, one per item, up to 200. e.g. [\"Quercus ilex L.\", \"Narcisus bujei\", \"Lavandula sp.\", \"wfo-0000291202\"]"
-                          }
-                        },
-                        "required": [
-                          "names"
-                        ]
-                      }
-                    }
-                  }
+        "parameters": [
+          {
+            "name": "names",
+            "in": "query",
+            "required": true,
+            "description": "Plant scientific names, with or without authors, or WFO IDs/URIs, one per item, up to 200. e.g. [\"Quercus ilex L.\", \"Narcisus bujei\", \"Lavandula sp.\", \"wfo-0000291202\"]",
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The tool's answer, as JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
                 }
               }
             }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "A JSON-RPC 2.0 response. On success, result.content[0].text holds the tool's answer as JSON; result.isError is true when the tool reports a problem the caller can fix.",
+          },
+          "400": {
+            "description": "A problem with the arguments; the error message says what would work.",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "jsonrpc": {
-                      "type": "string"
-                    },
-                    "id": {
-                      "type": "integer"
-                    },
-                    "result": {
-                      "type": "object",
-                      "properties": {
-                        "content": {
-                          "type": "array",
-                          "items": {
-                            "type": "object"
-                          }
-                        },
-                        "isError": {
-                          "type": "boolean"
-                        }
-                      }
-                    },
                     "error": {
-                      "type": "object"
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "A data source the tool relies on is down or answered badly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
                     }
                   }
                 }
@@ -122,6 +79,7 @@
     }
   },
   "x-mcp": {
+    "server": "https://vp.linkeddata.systems/mcp",
     "tool": "wfo_name_match",
     "protocolVersion": "2025-06-18",
     "annotations": {

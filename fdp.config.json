@@ -1,6 +1,6 @@
 {
   "$comment": "The one file that makes this FDP ecosystem yours. Engine code (scripts/, site/, workflows) reads everything instance-specific from here. In a copy made with 'Use this template', the first deploy fills in repository, siteUrl and baseIri.",
-  "name": "Germplasm.NET MCP tools",
+  "name": "Germplasm.NET tools",
   "repository": "Germplasm-NET/germplasm-net-tools",
   "branch": "main",
   "siteUrl": "https://germplasm-net.github.io/germplasm-net-tools/",

@@ -1,12 +1,15 @@
-# Germplasm.NET MCP tools
+# Germplasm.NET tools
 
 A static [FAIR Data Point](https://specs.fairdatapoint.org/) published from this repository and browsable at **<https://germplasm-net.github.io/germplasm-net-tools/>**.
 
-It describes the tools of the [Germplasm.NET](https://github.com/wilkinsonlab/germplasm.net) MCP server, which AI agents use to answer questions about plant genetic resources. Each tool is its own `dcat:DataService` in [`fdp/catalogs/catalog.ttl`](fdp/catalogs/catalog.ttl), with:
+It describes the functions of the [Germplasm.NET](https://github.com/wilkinsonlab/germplasm.net) server, which people, the FLAIR-GG Virtual Platform and AI agents use to answer questions about plant genetic resources. Each function is a data service in its own right, one `dcat:DataService` in [`fdp/catalogs/catalog.ttl`](fdp/catalogs/catalog.ttl), with:
 
-- its own `dcterms:type`, a class of the [FLAIR-GG Application Ontology](https://w3id.org/flair-gg-app/flair-gg-application-ontology.owl) under `MCP_tool`, so every tool is a separate, discoverable service;
-- `flair:mcpToolName`, the name to send in an MCP `tools/call` request (all the tools share one `dcat:endpointURL`);
-- `dcat:endpointDescription`, the tool's own OpenAPI document in [`fdp/openapi/`](fdp/openapi/), which describes that one call as a JSON-RPC POST.
+- its own `dcterms:type`, a class of the [FLAIR-GG Application Ontology](https://w3id.org/flair-gg-app/flair-gg-application-ontology.owl) under `MCP_tool`;
+- its own `dcat:endpointURL`, a plain web address (`GET` with query parameters);
+- its own OpenAPI document as `dcat:endpointDescription`, in [`fdp/openapi/`](fdp/openapi/);
+- `flair:mcpServer` and `flair:mcpToolName`, saying how AI agents reach the same function through MCP.
+
+Functions that save files answer with a dated snapshot: share its key or files, not the address that produced it.
 
 The OpenAPI documents are generated from the server's own tool definitions. After a release that changes a tool, regenerate them from the germplasm.net repository and commit them here:
 
