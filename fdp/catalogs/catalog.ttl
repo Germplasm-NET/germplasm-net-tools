@@ -35,7 +35,7 @@ this:catalog a dcat:Catalog ;
     dcat:keyword "MCP", "Model Context Protocol", "AI agents", "germplasm" ;
     dcat:theme flair:MCP_tool ;
     ejp:vpConnection ejp:VPDiscoverable ;
-    dcat:service this:species_location, this:iucn_endangerment_status, this:collection_timing, this:map_layers, this:assign_units, this:occurrence_points, this:unit_coverage, this:wfo_name_match, this:keyword_search, this:sparql_query .
+    dcat:service this:species_location, this:iucn_endangerment_status, this:collection_timing, this:map_layers, this:assign_units, this:occurrence_points, this:unit_coverage, this:elc_map, this:wfo_name_match, this:keyword_search, this:sparql_query .
 
 # ---- Shared by the records below -----------------------------------------------------------------
 
@@ -180,6 +180,26 @@ this:unit_coverage a dcat:DataService ;
     dcat:endpointURL <https://vp.linkeddata.systems/mcp/tools/unit_coverage> ;
     dcat:endpointDescription <https://germplasm-net.github.io/germplasm-net-tools/fdp/openapi/unit_coverage.json> ;
     dcat:landingPage <https://github.com/wilkinsonlab/germplasm.net/tree/main/mcp> ;
+    dcterms:publisher this:germplasm-net ;
+    dcat:contactPoint this:contact ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license this:mcp-licence ;
+    dcterms:accessRights this:access-open ;
+    dcterms:issued "2026-12-25"^^xsd:date ;
+    ejp:vpConnection ejp:VPDiscoverable .
+
+this:elc_map a dcat:DataService ;
+    dcterms:title "Germplasm.NET tool: elc_map"@en ;
+    dcterms:description "Makes an ecogeographic land characterization (ELC) map of an area from climate, soil and terrain maps, as CAPFITOGEN does; its key works as a layer in assign_units, for gap analysis by environment."@en ;
+    dcterms:type flair:MCP_elc_map ;
+    dcat:theme flair:MCP_elc_map ;
+    flair:mcpServer <https://vp.linkeddata.systems/mcp> ;
+    flair:mcpToolName "elc_map" ;
+    dcat:keyword "ecogeographic land characterization", "ELC", "CAPFITOGEN", "gap analysis", "ecogeography" ;
+    dcat:endpointURL <https://vp.linkeddata.systems/mcp/tools/elc_map> ;
+    dcat:endpointDescription <https://germplasm-net.github.io/germplasm-net-tools/fdp/openapi/elc_map.json> ;
+    dcat:landingPage <https://github.com/wilkinsonlab/germplasm.net/tree/main/mcp> ;
+    dcat:servesDataset <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#geoboundaries-esp-adm2>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#chelsa-bio1>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#chelsa-bio12>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#chelsa-bio18>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#soilgrids-silt-0-5cm>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#soilgrids-sand-0-5cm>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#soilgrids-wv0033-0-5cm>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#soilgrids-wv1500-0-5cm>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#ign-elevation-es> ;
     dcterms:publisher this:germplasm-net ;
     dcat:contactPoint this:contact ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
