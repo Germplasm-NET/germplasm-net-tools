@@ -35,7 +35,7 @@ this:catalog a dcat:Catalog ;
     dcat:keyword "MCP", "Model Context Protocol", "AI agents", "germplasm" ;
     dcat:theme flair:MCP_tool ;
     ejp:vpConnection ejp:VPDiscoverable ;
-    dcat:service this:species_location, this:iucn_endangerment_status, this:collection_timing, this:map_layers, this:assign_units, this:wfo_name_match, this:keyword_search, this:sparql_query .
+    dcat:service this:species_location, this:iucn_endangerment_status, this:collection_timing, this:map_layers, this:assign_units, this:occurrence_points, this:unit_coverage, this:wfo_name_match, this:keyword_search, this:sparql_query .
 
 # ---- Shared by the records below -----------------------------------------------------------------
 
@@ -121,7 +121,7 @@ this:map_layers a dcat:DataService ;
     dcat:endpointURL <https://vp.linkeddata.systems/mcp/tools/map_layers> ;
     dcat:endpointDescription <https://germplasm-net.github.io/germplasm-net-tools/fdp/openapi/map_layers.json> ;
     dcat:landingPage <https://github.com/wilkinsonlab/germplasm.net/tree/main/mcp> ;
-    dcat:servesDataset <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#gadm-esp-2>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#gadm-esp-4>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#natura2000-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-peninsula>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-canarias>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#provenance-regions-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#precipitation-es> ;
+    dcat:servesDataset <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#gadm-esp-2>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#gadm-esp-4>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#geoboundaries-esp-adm2>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#geoboundaries-esp-adm3>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#natura2000-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-peninsula>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-canarias>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#provenance-regions-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#precipitation-es> ;
     dcterms:publisher this:germplasm-net ;
     dcat:contactPoint this:contact ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
@@ -141,13 +141,51 @@ this:assign_units a dcat:DataService ;
     dcat:endpointURL <https://vp.linkeddata.systems/mcp/tools/assign_units> ;
     dcat:endpointDescription <https://germplasm-net.github.io/germplasm-net-tools/fdp/openapi/assign_units.json> ;
     dcat:landingPage <https://github.com/wilkinsonlab/germplasm.net/tree/main/mcp> ;
-    dcat:servesDataset <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#gadm-esp-2>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#gadm-esp-4>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#natura2000-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-peninsula>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-canarias>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#provenance-regions-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#precipitation-es> ;
+    dcat:servesDataset <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#gadm-esp-2>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#gadm-esp-4>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#geoboundaries-esp-adm2>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#geoboundaries-esp-adm3>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#natura2000-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-peninsula>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#vegetation-series-canarias>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#provenance-regions-es>, <https://germplasm-net.github.io/germplasm-net-map-layers/fdp/catalogs/catalog.ttl#precipitation-es> ;
     dcterms:publisher this:germplasm-net ;
     dcat:contactPoint this:contact ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
     dcterms:license this:mcp-licence ;
     dcterms:accessRights this:access-open ;
     dcterms:issued "2026-12-24"^^xsd:date ;
+    ejp:vpConnection ejp:VPDiscoverable .
+
+this:occurrence_points a dcat:DataService ;
+    dcterms:title "Germplasm.NET tool: occurrence_points"@en ;
+    dcterms:description "Saves every GBIF occurrence point of a species in one or more areas and returns its key, for assign_units and gap analysis."@en ;
+    dcterms:type flair:MCP_occurrence_points ;
+    dcat:theme flair:MCP_occurrence_points ;
+    flair:mcpServer <https://vp.linkeddata.systems/mcp> ;
+    flair:mcpToolName "occurrence_points" ;
+    dcat:keyword "GBIF", "occurrences", "gap analysis", "species distribution" ;
+    dcat:endpointURL <https://vp.linkeddata.systems/mcp/tools/occurrence_points> ;
+    dcat:endpointDescription <https://germplasm-net.github.io/germplasm-net-tools/fdp/openapi/occurrence_points.json> ;
+    dcat:landingPage <https://github.com/wilkinsonlab/germplasm.net/tree/main/mcp> ;
+    dcterms:publisher this:germplasm-net ;
+    dcat:contactPoint this:contact ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license this:mcp-licence ;
+    dcterms:accessRights this:access-open ;
+    dcterms:issued "2026-12-25"^^xsd:date ;
+    ejp:vpConnection ejp:VPDiscoverable .
+
+this:unit_coverage a dcat:DataService ;
+    dcterms:title "Germplasm.NET tool: unit_coverage"@en ;
+    dcterms:description "Compares wild occurrences with bank accessions unit by unit (two assign_units keys): coverage and the gaps."@en ;
+    dcterms:type flair:MCP_unit_coverage ;
+    dcat:theme flair:MCP_unit_coverage ;
+    flair:mcpServer <https://vp.linkeddata.systems/mcp> ;
+    flair:mcpToolName "unit_coverage" ;
+    dcat:keyword "gap analysis", "ex situ conservation", "coverage", "germplasm" ;
+    dcat:endpointURL <https://vp.linkeddata.systems/mcp/tools/unit_coverage> ;
+    dcat:endpointDescription <https://germplasm-net.github.io/germplasm-net-tools/fdp/openapi/unit_coverage.json> ;
+    dcat:landingPage <https://github.com/wilkinsonlab/germplasm.net/tree/main/mcp> ;
+    dcterms:publisher this:germplasm-net ;
+    dcat:contactPoint this:contact ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license this:mcp-licence ;
+    dcterms:accessRights this:access-open ;
+    dcterms:issued "2026-12-25"^^xsd:date ;
     ejp:vpConnection ejp:VPDiscoverable .
 
 this:wfo_name_match a dcat:DataService ;

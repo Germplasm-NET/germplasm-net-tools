@@ -1,0 +1,109 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Germplasm.NET tool: unit_coverage",
+    "version": "0.3.0",
+    "description": "Compares wild occurrences with bank accessions unit by unit (two assign_units keys): coverage and the gaps.\n\nThe last step of a gap analysis. Before it: occurrence_points (wild occurrences, GBIF) and species_location (the banks' accessions) for the species; then assign_units with the SAME layer for each, giving two keys. Pass those two keys here. Every point is counted on the server, so the result is complete even when earlier answers were shortened: report the numbers given here, never counts of your own.\n\nReturns {\"layer\", \"summary\", \"gaps\", \"covered\", \"banked_only\", \"notes\", \"files\"}:\n- layer: the map used (title, unit kind, publisher, licence): acknowledge it.\n- summary: occurrence_units (units with wild occurrences), covered_units (of those, units with at least one accession), coverage_percent (covered / occurrence units), gap_units, occurrence_points (placed in a unit), occurrence_points_in_covered_units and its percent, accession_points, accession_units, banked_only_units, and points in no unit.\n- gaps: units with wild occurrences but no accession, most occurrences first (the collecting priorities), each {unit, label, occurrence_points, centre}. centre is the mean position of the unit's occurrences.\n- covered: units with both, each with occurrence_points and accession_points.\n- banked_only: units with accessions but no recorded wild occurrence (old collections, cultivated material, or units outside the areas searched).\nEach list shows at most 50; *_not_shown says how many more there are, and files.units_csv has every unit.\n- notes: things to tell the user (e.g. GBIF's points were capped, or the two maps differ).\n- files: key, units_csv, answer_json, nanopub (which results this was built from, and so which sources to acknowledge). Write the key out in full as \"Notebook key\".\n\nThen, for the main gaps, collection_timing can say when the species can be collected there: give it the gap's centre as latitude and longitude, with a radius_km that fits the unit (Spain only).\n\nThe same function is also offered to AI agents as the MCP tool \"unit_coverage\" (see x-mcp). Programs may also POST the arguments, as one JSON object, to the same address."
+  },
+  "servers": [
+    {
+      "url": "https://vp.linkeddata.systems"
+    }
+  ],
+  "paths": {
+    "/mcp/tools/unit_coverage": {
+      "get": {
+        "operationId": "unit_coverage",
+        "summary": "Gap analysis: which areas the banks cover",
+        "parameters": [
+          {
+            "name": "occurrences_key",
+            "in": "query",
+            "required": true,
+            "description": "Key of assign_units for the wild occurrences (occurrence_points).",
+            "examples": {
+              "two_assign_units_results": {
+                "summary": "Two assign_units results",
+                "value": "00000000-0000-4000-8000-000000000001"
+              }
+            },
+            "schema": {
+              "type": "string",
+              "example": "00000000-0000-4000-8000-000000000001"
+            }
+          },
+          {
+            "name": "accessions_key",
+            "in": "query",
+            "required": true,
+            "description": "Key of assign_units for the bank accessions (species_location), with the same layer.",
+            "examples": {
+              "two_assign_units_results": {
+                "summary": "Two assign_units results",
+                "value": "00000000-0000-4000-8000-000000000002"
+              }
+            },
+            "schema": {
+              "type": "string",
+              "example": "00000000-0000-4000-8000-000000000002"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The tool's answer, as JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A problem with the arguments; the error message says what would work.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A data source the tool relies on is down or answered badly; the error message names it. Try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-mcp": {
+    "server": "https://vp.linkeddata.systems/mcp",
+    "tool": "unit_coverage",
+    "protocolVersion": "2025-06-18",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "title": "Gap analysis: which areas the banks cover"
+    }
+  }
+}
