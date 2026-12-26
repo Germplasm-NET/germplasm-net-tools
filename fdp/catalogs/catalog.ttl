@@ -8,6 +8,8 @@
 # generated from the server's own tool definitions by mcp/bin/write_tool_openapi.rb in the germplasm.net
 # repository). The FLAIR-GG Virtual Platform finds and calls it by type, like any other service. The same
 # function is also offered to AI agents through MCP: flair:mcpServer and flair:mcpToolName say where.
+# One record is not an MCP tool: map_page, the map pages of saved results, for people in a browser; its type
+# is flair:Map_page (under EDAM "Visualisation"), and its endpoint answers with a page's address, by key.
 # Every record repeats contact point, language, theme, licence and publisher, because the index's
 # minimum requirements (FAIR Champion) want them on data services too.
 
@@ -35,7 +37,7 @@ this:catalog a dcat:Catalog ;
     dcat:keyword "MCP", "Model Context Protocol", "AI agents", "germplasm" ;
     dcat:theme flair:MCP_tool ;
     ejp:vpConnection ejp:VPDiscoverable ;
-    dcat:service this:species_location, this:iucn_endangerment_status, this:collection_timing, this:map_layers, this:assign_units, this:occurrence_points, this:unit_coverage, this:elc_map, this:wfo_name_match, this:keyword_search, this:sparql_query .
+    dcat:service this:species_location, this:iucn_endangerment_status, this:collection_timing, this:map_layers, this:assign_units, this:occurrence_points, this:unit_coverage, this:elc_map, this:wfo_name_match, this:keyword_search, this:sparql_query, this:map_page .
 
 # ---- Shared by the records below -----------------------------------------------------------------
 
@@ -267,3 +269,20 @@ this:sparql_query a dcat:DataService ;
 
 # Identifiers that FAIR tests look for: the canonical IRI and the address on the website.
 this:catalog dcterms:identifier "https://germplasm-net.github.io/germplasm-net-tools/fdp/catalogs/catalog.ttl#catalog" .
+
+this:map_page a dcat:DataService ;
+    dcterms:title "Germplasm.NET map page lookup"@en ;
+    dcterms:description "Gives the web address of the interactive map of a saved gap-analysis result, from its key: wild occurrences and bank accessions coloured by unit, the largest gaps numbered, and waypoints for fieldwork."@en ;
+    dcterms:type flair:Map_page ;
+    dcat:theme flair:Map_page ;
+    dcat:keyword "map", "gap analysis", "visualisation", "collecting", "waypoints" ;
+    dcat:endpointURL <https://vp.linkeddata.systems/mcp/maps> ;
+    dcat:endpointDescription <https://germplasm-net.github.io/germplasm-net-tools/fdp/openapi/map_page.json> ;
+    dcat:landingPage <https://github.com/wilkinsonlab/germplasm.net/tree/main/mcp#map-pages> ;
+    dcterms:publisher this:germplasm-net ;
+    dcat:contactPoint this:contact ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license this:mcp-licence ;
+    dcterms:accessRights this:access-open ;
+    dcterms:issued "2026-12-26"^^xsd:date ;
+    ejp:vpConnection ejp:VPDiscoverable .

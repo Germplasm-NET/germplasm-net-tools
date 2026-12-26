@@ -1,0 +1,124 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Germplasm.NET map page lookup",
+    "version": "0.8.0",
+    "description": "Gives the address of the map page of a saved gap-analysis result (unit_coverage, assign_units or elc_map), from its key."
+  },
+  "servers": [
+    {
+      "url": "https://vp.linkeddata.systems"
+    }
+  ],
+  "paths": {
+    "/mcp/maps": {
+      "get": {
+        "operationId": "map_page",
+        "summary": "Map page of a saved result",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "query",
+            "required": true,
+            "description": "The result's key (files.key in the answer of unit_coverage, assign_units or elc_map).",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "example": "fc21d155-3149-4764-b191-4fde8a6dca3c"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The map page's address, with what the result is.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "map_page": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "type": "string"
+                    },
+                    "map": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "field_waypoints": {
+                      "type": "object",
+                      "properties": {
+                        "gpx": {
+                          "type": "string"
+                        },
+                        "kml": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "No key, or not a key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nothing is saved under the key, or what is saved cannot be drawn.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The store of saved results did not answer; try again later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
