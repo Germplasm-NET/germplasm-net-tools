@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Germplasm.NET map page lookup",
-    "version": "0.8.1",
+    "version": "0.8.2",
     "description": "Gives the address of the map page of a saved gap-analysis result (unit_coverage, assign_units or elc_map), from its key."
   },
   "servers": [
